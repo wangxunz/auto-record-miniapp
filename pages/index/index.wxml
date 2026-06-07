@@ -1,0 +1,70 @@
+﻿<!-- pages/index/index.wxml - 自动录音主页 -->
+<view class="page">
+  <!-- 状态指示器 -->
+  <view class="status-bar {{recording ? 'recording' : ''}}">
+    <view class="status-indicator">
+      <view class="dot {{recording ? 'pulse' : ''}}"></view>
+      <text class="status-text">{{recording ? '录音中' : '待机中'}}</text>
+    </view>
+    <view class="auto-badge" bindtap="toggleAutoRecord">
+      <text class="auto-text">自动录音: {{autoRecord ? '开' : '关'}}</text>
+    </view>
+  </view>
+
+  <!-- 录音可视化 -->
+  <view class="visualizer-container">
+    <view class="timer-display">
+      <text class="timer-text">{{formattedTime}}</text>
+    </view>
+    <view class="wave-area">
+      <view class="wave-container" wx:if="{{recording}}">
+        <view class="wave-bar" wx:for="{{waveBars}}" wx:key="index" 
+              style="height: {{item}}px; animation-delay: {{index * 0.1}}s;">
+        </view>
+      </view>
+      <view class="idle-icon" wx:else>
+        <text class="mic-icon">🎙️</text>
+        <text class="idle-text">麦克风待命中</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 控制按钮 -->
+  <view class="controls">
+    <button class="btn btn-primary record-btn {{recording ? 'stop-style' : ''}}" 
+            bindtap="toggleRecording">
+      {{recording ? '⏹ 停止录音' : '🔴 开始录音'}}
+    </button>
+    
+    <button class="btn pause-btn" 
+            bindtap="togglePause"
+            disabled="{{!recording}}"
+            wx:if="{{recording}}">
+      {{paused ? '▶ 继续' : '⏸ 暂停'}}
+    </button>
+  </view>
+
+  <!-- 快捷信息 -->
+  <view class="info-section">
+    <view class="card info-card">
+      <view class="info-row">
+        <text class="info-label">录音格式</text>
+        <text class="info-value">MP3 / 16kHz</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">单段最长</text>
+        <text class="info-value">10 分钟</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">存储位置</text>
+        <text class="info-value">本地</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航提示 -->
+  <view class="nav-hint" bindtap="goToRecordings">
+    <text class="nav-text">📂 查看所有录音</text>
+    <text class="nav-count">共 {{totalRecordings}} 条</text>
+  </view>
+</view>
